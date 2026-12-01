@@ -1,3 +1,5 @@
-FROM docker.n8n.io/n8nio/n8n:2.50.4
+FROM node:22-bookworm-slim
 
-ENTRYPOINT ["/bin/sh", "-c", "export N8N_PORT=$PORT && exec /docker-entrypoint.sh"]
+RUN npm install -g n8n@2
+
+CMD ["sh", "-c", "N8N_PORT=$PORT n8n start"]
