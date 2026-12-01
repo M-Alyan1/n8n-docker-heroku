@@ -1,7 +1,3 @@
-FROM docker.n8n.io/n8nio/n8n:latest
+FROM docker.n8n.io/n8nio/n8n:2.50.4
 
-USER root
-RUN echo '#!/bin/sh\nexport N8N_PORT=$PORT\nexec /docker-entrypoint.sh' > /start.sh && chmod +x /start.sh
-USER node
-
-CMD ["/start.sh"]
+ENTRYPOINT ["/bin/sh", "-c", "export N8N_PORT=$PORT && exec /docker-entrypoint.sh"]
